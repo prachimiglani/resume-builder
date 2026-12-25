@@ -1,0 +1,196 @@
+/* The accent colour is stored in a variable so JavaScript can change it */
+:root {
+  --accent: #4f46e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Two columns: form on the left, preview on the right */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Lets the columns shrink instead of overflowing */
+.form-panel,
+.preview-panel {
+  min-width: 0;
+}
+
+.box,
+.entry {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+}
+
+.box {
+  background: #f2f2f4;
+}
+
+.entry {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.box h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+  background: white;
+}
+
+input[type="color"] {
+  height: 40px;
+  padding: 2px;
+}
+
+button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.remove-button {
+  background: #c62828;
+}
+
+/* ----- Resume preview ----- */
+#resume {
+  padding: 32px;
+  border: 1px solid #ddd;
+  background: white;
+  line-height: 1.5;
+  overflow-wrap: anywhere; /* long words will not overflow */
+}
+
+#resume h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+#resume h3 {
+  margin: 20px 0 8px;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+#resume p {
+  margin: 0 0 8px;
+}
+
+.skill-list {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+}
+
+/* ----- Template 1: Classic ----- */
+.classic .resume-header {
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--accent);
+}
+
+.classic h3 {
+  border-bottom: 1px solid #ccc;
+}
+
+/* ----- Template 2: Modern ----- */
+.modern .resume-header {
+  padding: 20px;
+  background: var(--accent);
+  color: white;
+  text-align: center;
+}
+
+.modern h3 {
+  padding-left: 8px;
+  border-left: 5px solid var(--accent);
+}
+
+/* ----- Mobile: stack the columns ----- */
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  #resume {
+    padding: 18px;
+  }
+}
+
+/* ----- Printing: show only the resume ----- */
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  .top-bar,
+  .form-panel {
+    display: none;
+  }
+
+  .container {
+    display: block;
+    padding: 0;
+  }
+
+  #resume {
+    border: none;
+    padding: 0;
+    /* keep background colours in the PDF */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-item {
+    break-inside: avoid; /* do not split one entry across pages */
+  }
+}

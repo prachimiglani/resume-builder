@@ -1,0 +1,89 @@
+Index
+ · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+  <header class="top-bar">
+    <h1>Resume Builder</h1>
+    <button type="button" id="printButton">Print / Save as PDF</button>
+  </header>
+ 
+  <main class="container">
+ 
+    <!-- LEFT SIDE: the form -->
+    <form id="resumeForm" class="form-panel">
+ 
+      <section class="box">
+        <h2>Appearance</h2>
+        <label>Template
+          <select id="template">
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+          </select>
+        </label>
+        <label>Accent colour
+          <input type="color" id="color">
+        </label>
+        <label>Font
+          <select id="font">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="Verdana, sans-serif">Verdana</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+          </select>
+        </label>
+      </section>
+ 
+      <section class="box">
+        <h2>Personal information</h2>
+        <label>Full name <input type="text" id="fullName"></label>
+        <label>Email <input type="email" id="email"></label>
+        <label>Phone number <input type="tel" id="phone"></label>
+        <label>Address <input type="text" id="address"></label>
+        <label>Career objective <textarea id="objective" rows="3"></textarea></label>
+      </section>
+ 
+      <section class="box">
+        <h2>Education</h2>
+        <div id="educationList"></div>
+        <button type="button" class="add-button" data-section="education">Add education</button>
+      </section>
+ 
+      <section class="box">
+        <h2>Skills</h2>
+        <label>Separate skills with commas
+          <input type="text" id="skills" placeholder="HTML, CSS, JavaScript">
+        </label>
+      </section>
+ 
+      <section class="box">
+        <h2>Projects</h2>
+        <div id="projectsList"></div>
+        <button type="button" class="add-button" data-section="projects">Add project</button>
+      </section>
+ 
+      <section class="box">
+        <h2>Work experience</h2>
+        <div id="experienceList"></div>
+        <button type="button" class="add-button" data-section="experience">Add experience</button>
+      </section>
+    </form>
+ 
+    <!-- RIGHT SIDE: the live preview (filled by script.js) -->
+    <div class="preview-panel">
+      <div id="resume"></div>
+    </div>
+ 
+  </main>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+ 
